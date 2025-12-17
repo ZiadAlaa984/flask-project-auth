@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='assets/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='assets/boxicons/boxicons.min.css') }}"
+    />
+  </head>
+  <body class="container-form">
+    <form action="/login" method="post" class="auth-form">
+      <h2>Welcome</h2>
+      {% if errors %}
+      <div class="errors-container">
+        <ul>
+          {% for error in errors %}
+          <li>{{error}}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {%endif%}
+      <input type="email" placeholder="Enter your email" name="email" />
+      <div id="password-container">
+        <input
+          type="password"
+          placeholder="Enter your password"
+          name="password"
+        />
+        <span><i class="bx bx-eye"></i> </span>
+      </div>
+      <button>Login</button>
+      <div style="text-align: center">
+        Didn't have an account? <a href="/signup">Signup</a>
+      </div>
+    </form>
+
+    <script src="{{ url_for('static', filename='assets/script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='assets/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='assets/boxicons/boxicons.min.css') }}"
+    />
+  </head>
+
+  <body class="container-form">
+    <main>
+      {% if user %}
+      <h2 style="margin-bottom: 10px">Welcome, {{ user['name'] }} 👋</h2>
+
+      <a href="/logout">Logout</a>
+      {% endif %}
+    </main>
+  </body>
+</html>
